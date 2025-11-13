@@ -1,39 +1,31 @@
 #include <iostream>
-#include <iomanip>
+#include <random>
 using namespace std;
 
 int main() {
-    int startSize, days;
-    double dailyIncrease;
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<int> dist(1, 100);
 
-    // Input validation
-    cout << "Enter starting population size (>=2): ";
-    cin >> startSize;
-    while (startSize < 2) {
-        cout << "Invalid. Enter starting population size (>=2): ";
-        cin >> startSize;
-    }
+    int target = dist(gen);
+    int guess, attempts = 0;
 
-    cout << "Enter daily increase percentage (>=0): ";
-    cin >> dailyIncrease;
-    while (dailyIncrease < 0) {
-        cout << "Invalid. Enter daily increase percentage (>=0): ";
-        cin >> dailyIncrease;
-    }
-
-    cout << "Enter number of days (>=1): ";
-    cin >> days;
-    while (days < 1) {
-        cout << "Invalid. Enter number of days (>=1): ";
-        cin >> days;
-    }
-
-    cout << fixed << setprecision(2);
-    double population = startSize;
-    cout << "\nDay\tPopulation\n";
-    for (int d = 1; d <= days; d++) {
-        population += population * (dailyIncrease / 100.0);
-        cout << d << "\t" << population << endl;
+    cout << "Guess the number (1-100):\n";
+    while (true) {
+        cin >> guess;
+        if (!cin || guess < 1 || guess > 100) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Invalid input. Enter a number between 1 and 100:\n";
+            continue;
+        }
+        attempts++;
+        if (guess < target) cout << "Too low.\n";
+        else if (guess > target) cout << "Too high.\n";
+        else {
+            cout << "Correct! You guessed it in " << attempts << " attempts.\n";
+            break;
+        }
     }
     return 0;
 }
