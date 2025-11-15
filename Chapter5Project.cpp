@@ -1,39 +1,33 @@
 #include <iostream>
-#include <iomanip>
+#include <fstream>
+#include <string>
 using namespace std;
 
 int main() {
-    int startSize, days;
-    double dailyIncrease;
-
-    // Input validation
-    cout << "Enter starting population size (>=2): ";
-    cin >> startSize;
-    while (startSize < 2) {
-        cout << "Invalid. Enter starting population size (>=2): ";
-        cin >> startSize;
+    ifstream inputFile("LineUp.txt");
+    if (!inputFile) {
+        cout << "Error opening file." << endl;
+        return 1;
     }
 
-    cout << "Enter daily increase percentage (>=0): ";
-    cin >> dailyIncrease;
-    while (dailyIncrease < 0) {
-        cout << "Invalid. Enter daily increase percentage (>=0): ";
-        cin >> dailyIncrease;
+    string name, first, last;
+    int count = 0;
+
+    while (inputFile >> name) {
+        if (count == 0) {
+            first = last = name;
+        }
+        else {
+            if (name < first) first = name;
+            if (name > last) last = name;
+        }
+        count++;
     }
 
-    cout << "Enter number of days (>=1): ";
-    cin >> days;
-    while (days < 1) {
-        cout << "Invalid. Enter number of days (>=1): ";
-        cin >> days;
-    }
+    cout << "Class size: " << count << endl;
+    cout << "First student: " << first << endl;
+    cout << "Last student: " << last << endl;
 
-    cout << fixed << setprecision(2);
-    double population = startSize;
-    cout << "\nDay\tPopulation\n";
-    for (int d = 1; d <= days; d++) {
-        population += population * (dailyIncrease / 100.0);
-        cout << d << "\t" << population << endl;
-    }
+    inputFile.close();
     return 0;
 }
